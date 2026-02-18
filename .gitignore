@@ -1,0 +1,22 @@
+# --- Frontend ---
+frontend/node_modules/
+frontend/dist/
+frontend/.env               # real env vars — .env.example is committed
+
+# --- Backend ---
+backend/__pycache__/
+backend/*.pyc
+backend/*.pyo
+backend/.venv/
+backend/env/
+
+# --- Python (root-level, if any) ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- OS ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,37 @@
+services:
+
+  # -------------------------------------------------------------------------
+  # Backend — FastAPI / Python web service
+  # Deploy this first to learn its URL, then fill in VITE_API_URL below.
+  # -------------------------------------------------------------------------
+  - type: web
+    name: libsodium-demo-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # Replace with your actual Render static-site URL once the frontend is deployed.
+      # Supports comma-separated values, e.g. "https://a.onrender.com,https://custom.domain"
+      - key: ALLOWED_ORIGINS
+        value: https://libsodium-demo.onrender.com
+
+  # -------------------------------------------------------------------------
+  # Frontend — Vite/React static site (free tier, no sleep)
+  # VITE_API_URL is resolved at BUILD time by Vite — set it to the backend URL.
+  # -------------------------------------------------------------------------
+  - type: web
+    name: libsodium-demo
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      # Replace with your actual Render backend URL after deploying it first.
+      - key: VITE_API_URL
+        value: https://libsodium-demo-backend.onrender.com
+    routes:
+      # SPA fallback — all paths serve index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
